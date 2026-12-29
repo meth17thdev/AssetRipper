@@ -72,6 +72,9 @@ partial class SettingsPage
 		{ nameof(ExportSettings.ExportUnreadableAssets), (value) => { Configuration.ExportSettings.ExportUnreadableAssets = value; } },
 		{ nameof(ExportSettings.PreferOriginalTextureExtension), (value) => { Configuration.ExportSettings.PreferOriginalTextureExtension = value; } },
 		{ nameof(ExportSettings.SaveSettingsToDisk), (value) => { Configuration.ExportSettings.SaveSettingsToDisk = value; } },
+		{ nameof(ExportSettings.RestoreUnityPackages), (value) => { Configuration.ExportSettings.RestoreUnityPackages = value; } },
+		{ nameof(ExportSettings.PruneExportedPackageAssemblies), (value) => { Configuration.ExportSettings.PruneExportedPackageAssemblies = value; } },
+		{ nameof(ExportSettings.RepairRenderPipeline), (value) => { Configuration.ExportSettings.RepairRenderPipeline = value; } },
 	};
 
 	private static void WriteDropDownForScriptContentLevel(TextWriter writer)
@@ -177,5 +180,20 @@ partial class SettingsPage
 	private static void WriteCheckBoxForSaveSettingsToDisk(TextWriter writer, string label, bool disabled = false)
 	{
 		WriteCheckBox(writer, label, Configuration.ExportSettings.SaveSettingsToDisk, nameof(ExportSettings.SaveSettingsToDisk), disabled);
+	}
+
+	private static void WriteCheckBoxForRestoreUnityPackages(TextWriter writer, string label, bool disabled = false)
+	{
+		WriteCheckBox(writer, label, Configuration.ExportSettings.RestoreUnityPackages, nameof(ExportSettings.RestoreUnityPackages), disabled);
+	}
+
+	private static void WriteCheckBoxForPruneExportedPackageAssemblies(TextWriter writer, string label, bool disabled = false)
+	{
+		WriteCheckBox(writer, label, Configuration.ExportSettings.PruneExportedPackageAssemblies, nameof(ExportSettings.PruneExportedPackageAssemblies), disabled);
+	}
+
+	private static void WriteCheckBoxForRepairRenderPipeline(TextWriter writer, string label, bool disabled = false)
+	{
+		WriteCheckBox(writer, label, Configuration.ExportSettings.RepairRenderPipeline, nameof(ExportSettings.RepairRenderPipeline), disabled);
 	}
 }

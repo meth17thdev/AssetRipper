@@ -47,7 +47,7 @@ public class PackageManifestPostExporter : IPostExporter
 		}
 
 		string[] assemblyNames = gameData.AssemblyManager.GetAssemblies()
-			.Select(static assembly => assembly.Name)
+			.Select(static assembly => assembly.Name?.ToString())
 			.Where(static name => !string.IsNullOrEmpty(name))
 			.Select(static name => name!)
 			.ToArray();

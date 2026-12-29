@@ -173,7 +173,7 @@ public static class PackageDetection
 		{
 			foreach ((int major, int minor, string value) in rules)
 			{
-				if (version.GreaterThanOrEquals(major, minor))
+				if (version.GreaterThanOrEquals((ushort)major, (ushort)minor))
 				{
 					return value;
 				}
@@ -200,6 +200,18 @@ public static class PackageDetection
 	private static bool IsGameCode(string name)
 	{
 		return name.StartsWith("Assembly-CSharp", StringComparison.Ordinal);
+	}
+
+	private static (int Major, int Minor, string Version)[] SrpRules(
+		string v6000, string v2023_2, string v2023_1, string v2022_3)
+	{
+		return new[]
+		{
+			(6000, 0, v6000),
+			(2023, 2, v2023_2),
+			(2023, 1, v2023_1),
+			(2022, 3, v2022_3),
+		};
 	}
 
 	private static (int Major, int Minor, string Version)[] SrpRules(
