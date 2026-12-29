@@ -1,0 +1,39 @@
+name: arfix build
+
+on:
+  push:
+    branches: [ 'arfix-**' ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { name: win_x64, os: windows-latest, runtime: win-x64 }
+          - { name: linux_x64, os: ubuntu-22.04, runtime: linux-x64 }
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup .NET
+        uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 11.0.x
+
+      - name: Publish
+        working-directory: ./Source/AssetRipper.GUI.Free/
+        run: dotnet publish -c Release -r ${{ matrix.runtime }} -o publish
+
+      - name: Upload build
+        uses: actions/upload-artifact@v7
+        with:
+          name: AssetRipper_arfix_${{ matrix.name }}
+          path: ./Source/AssetRipper.GUI.Free/publish/
+          if-no-files-found: error
