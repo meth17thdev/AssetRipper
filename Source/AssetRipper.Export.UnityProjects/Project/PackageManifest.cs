@@ -1,4 +1,5 @@
-﻿using System.Text.Json;
+using AssetRipper.Primitives;
+using System.Text.Json;
 using System.Text.Json.Serialization;
 
 namespace AssetRipper.Export.UnityProjects.Project;
@@ -19,6 +20,19 @@ public record class PackageManifest([property: JsonPropertyName("dependencies")]
 		PackageManifest manifest = new();
 		manifest.AddDefaultDependencies(version);
 		return manifest;
+	}
+
+	/// <summary>
+	/// Adds the packages the game actually shipped with, detected from its
+	/// managed assemblies. Entries already present (e.g. the default modules)
+	/// are kept.
+	/// </summary>
+	public void AddDetectedDependencies(IEnumerable<string> assemblyNames, UnityVersion version)
+	{
+		foreach ((string package, string packageVersion) in PackageDetection.Detect(assemblyNames, version))
+		{
+			Dependencies.TryAdd(package, packageVersion);
+		}
 	}
 
 	public void AddDefaultDependencies(UnityVersion version)

@@ -58,6 +58,15 @@ public sealed record class ExportSettings
 
 	public bool SaveSettingsToDisk { get; set; }
 
+	/// <summary>Detect and restore the Unity packages the game used (URP, uGUI, TextMeshPro, ...).</summary>
+	public bool RestoreUnityPackages { get; set; } = true;
+
+	/// <summary>Move exported copies of package assemblies out of Assets/ so the package is used.</summary>
+	public bool PruneExportedPackageAssemblies { get; set; } = true;
+
+	/// <summary>Repair URP/HDRP pipeline asset script GUIDs and GraphicsSettings wiring.</summary>
+	public bool RepairRenderPipeline { get; set; } = true;
+
 	public string? LanguageCode { get; set; }
 
 	public void Log()
@@ -72,5 +81,8 @@ public sealed record class ExportSettings
 		Logger.Info(LogCategory.General, $"{nameof(TextExportMode)}: {TextExportMode}");
 		Logger.Info(LogCategory.General, $"{nameof(ExportUnreadableAssets)}: {ExportUnreadableAssets}");
 		Logger.Info(LogCategory.General, $"{nameof(PreferOriginalTextureExtension)}: {PreferOriginalTextureExtension}");
+		Logger.Info(LogCategory.General, $"{nameof(RestoreUnityPackages)}: {RestoreUnityPackages}");
+		Logger.Info(LogCategory.General, $"{nameof(PruneExportedPackageAssemblies)}: {PruneExportedPackageAssemblies}");
+		Logger.Info(LogCategory.General, $"{nameof(RepairRenderPipeline)}: {RepairRenderPipeline}");
 	}
 }

@@ -1,0 +1,114 @@
+using AssetRipper.Export.Configuration;
+using AssetRipper.Import.Logging;
+using AssetRipper.Primitives;
+using AssetRipper.Processing;
+using System.IO;
+using System.Linq;
+
+namespace AssetRipper.Export.UnityProjects.Project;
+
+/// <summary>
+/// Removes exported copies of package assemblies so the restored package is the
+/// single source of truth. AssetRipper saves package DLLs to
+/// <c>Assets/Plugins</c> (Hybrid mode) and decompiles them to
+/// <c>Assets/Scripts/&lt;Assembly&gt;/</c> (Decompiled mode); keeping both the
+/// copy and the package makes the project fail with duplicate-assembly errors.
+/// </summary>
+public sealed class PackageAssemblyPruner : IPostExporter
+{
+	public void DoPostExport(GameData gameData, FullConfiguration settings, FileSystem fileSystem)
+	{
+		if (!settings.ExportSettings.RestoreUnityPackages
+			|| !settings.ExportSettings.PruneExportedPackageAssemblies)
+		{
+			return;
+		}
+
+		string[] assemblyNames = gameData.AssemblyManager.GetAssemblies()
+			.Select(static assembly => assembly.Name)
+			.Where(static name => !string.IsNullOrEmpty(name))
+			.Select(static name => name!)
+			.ToArray();
+		HashSet<string> packages = PackageDetection.Detect(assemblyNames, settings.Version).Keys.ToHashSet(StringComparer.Ordinal);
+
+		string assets = Path.Combine(settings.ProjectRootPath, "Assets");
+		string backupRoot = Path.Combine(assets, "_arfix_backup", "exported_assemblies");
+		int count = PrunePlugins(Path.Combine(assets, "Plugins"), backupRoot, settings.Version, packages)
+			+ PruneScriptFolders(Path.Combine(assets, "Scripts"), backupRoot, settings.Version, packages);
+		if (count > 0)
+		{
+			Logger.Info(LogCategory.Export,
+				$"Moved {count} exported package assembly copy(ies) to Assets/_arfix_backup/exported_assemblies.");
+		}
+	}
+
+	private static int PrunePlugins(string pluginsDirectory, string backupRoot, UnityVersion version, HashSet<string> packages)
+	{
+		if (!Directory.Exists(pluginsDirectory))
+		{
+			return 0;
+		}
+		int count = 0;
+		foreach (string dll in Directory.EnumerateFiles(pluginsDirectory, "*.dll", SearchOption.TopDirectoryOnly))
+		{
+			if (!PackageDetection.IsProvidedByManifest(Path.GetFileNameWithoutExtension(dll), version, packages))
+			{
+				continue;
+			}
+			count += MoveFile(dll, Path.Combine(backupRoot, "Plugins", Path.GetFileName(dll)));
+			string meta = dll + ".meta";
+			if (File.Exists(meta))
+			{
+				count += MoveFile(meta, Path.Combine(backupRoot, "Plugins", Path.GetFileName(meta)));
+			}
+		}
+		return count;
+	}
+
+	private static int PruneScriptFolders(string scriptsDirectory, string backupRoot, UnityVersion version, HashSet<string> packages)
+	{
+		if (!Directory.Exists(scriptsDirectory))
+		{
+			return 0;
+		}
+		int count = 0;
+		foreach (string directory in Directory.EnumerateDirectories(scriptsDirectory, "*", SearchOption.TopDirectoryOnly))
+		{
+			string name = Path.GetFileName(directory);
+			if (!PackageDetection.IsProvidedByManifest(name, version, packages))
+			{
+				continue;
+			}
+			string destination = UniquePath(Path.Combine(backupRoot, "Scripts", name));
+			Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+			Directory.Move(directory, destination);
+			count++;
+		}
+		return count;
+	}
+
+	private static int MoveFile(string source, string destination)
+	{
+		destination = UniquePath(destination);
+		Directory.CreateDirectory(Path.GetDirectoryName(destination)!);
+		File.Move(source, destination);
+		return 1;
+	}
+
+	private static string UniquePath(string path)
+	{
+		if (!File.Exists(path) && !Directory.Exists(path))
+		{
+			return path;
+		}
+		for (int index = 1; index < 1000; index++)
+		{
+			string candidate = $"{path}.{index}";
+			if (!File.Exists(candidate) && !Directory.Exists(candidate))
+			{
+				return candidate;
+			}
+		}
+		return $"{path}.{Guid.NewGuid():N}";
+	}
+}

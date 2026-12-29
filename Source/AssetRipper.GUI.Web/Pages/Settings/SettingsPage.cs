@@ -177,6 +177,22 @@ public sealed partial class SettingsPage : DefaultPage
 									WriteCheckBoxForExportUnreadableAssets(writer, Localization.ExportUnreadableAssets);
 								}
 							}
+							using (new Div(writer).WithClass("row").End())
+							{
+								using (new Div(writer).WithClass("col").End())
+								{
+									WriteCheckBoxForRestoreUnityPackages(writer, Localization.RestoreUnityPackages);
+								}
+								using (new Div(writer).WithClass("col").End())
+								{
+									WriteCheckBoxForPruneExportedPackageAssemblies(writer, Localization.PruneExportedPackageAssemblies);
+								}
+								using (new Div(writer).WithClass("col").End())
+								{
+									WriteCheckBoxForRepairRenderPipeline(writer, Localization.RepairRenderPipeline);
+								}
+							}
+
 
 							using (new Div(writer).WithClass("row").End())
 							{

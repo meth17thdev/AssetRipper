@@ -270,5 +270,8 @@
     "warning_this_directory_is_not_empty_all_content_will_be_deleted": "Warning: this directory is not empty. All content will be deleted.",
     "welcome": "Welcome",
     "width": "Width",
-    "yaml": "Yaml"
+    "yaml": "Yaml",
+    "restore_unity_packages": "Restore Unity Packages",
+    "prune_exported_package_assemblies": "Remove exported copies of package assemblies",
+    "repair_render_pipeline": "Repair render pipeline wiring"
 }
