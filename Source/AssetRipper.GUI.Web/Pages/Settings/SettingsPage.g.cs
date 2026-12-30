@@ -75,6 +75,8 @@ partial class SettingsPage
 		{ nameof(ExportSettings.RestoreUnityPackages), (value) => { Configuration.ExportSettings.RestoreUnityPackages = value; } },
 		{ nameof(ExportSettings.PruneExportedPackageAssemblies), (value) => { Configuration.ExportSettings.PruneExportedPackageAssemblies = value; } },
 		{ nameof(ExportSettings.RepairRenderPipeline), (value) => { Configuration.ExportSettings.RepairRenderPipeline = value; } },
+		{ nameof(ExportSettings.TransactionalExport), (value) => { Configuration.ExportSettings.TransactionalExport = value; } },
+		{ nameof(ExportSettings.CelSectorProfile), (value) => { Configuration.ExportSettings.CelSectorProfile = value; } },
 	};
 
 	private static void WriteDropDownForScriptContentLevel(TextWriter writer)
@@ -195,5 +197,15 @@ partial class SettingsPage
 	private static void WriteCheckBoxForRepairRenderPipeline(TextWriter writer, string label, bool disabled = false)
 	{
 		WriteCheckBox(writer, label, Configuration.ExportSettings.RepairRenderPipeline, nameof(ExportSettings.RepairRenderPipeline), disabled);
+	}
+
+	private static void WriteCheckBoxForTransactionalExport(TextWriter writer, string label, bool disabled = false)
+	{
+		WriteCheckBox(writer, label, Configuration.ExportSettings.TransactionalExport, nameof(ExportSettings.TransactionalExport), disabled);
+	}
+
+	private static void WriteCheckBoxForCelSectorProfile(TextWriter writer, string label, bool disabled = false)
+	{
+		WriteCheckBox(writer, label, Configuration.ExportSettings.CelSectorProfile, nameof(ExportSettings.CelSectorProfile), disabled);
 	}
 }
