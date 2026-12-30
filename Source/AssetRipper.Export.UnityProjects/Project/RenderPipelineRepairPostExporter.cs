@@ -20,6 +20,7 @@ public sealed class RenderPipelineRepairPostExporter : IPostExporter
 {
 	private const string UrpAssetGuid = "bf2edee5c58d82540a51f03df9d42094";
 	private const string UrpRendererGuid = "de640fe3d0db1804a85f9fc8f5cadab6";
+	private const string UrpRenderer2DGuid = "11145981673336645838492a2d98e247";
 	private const string UrpGlobalGuid = "2ec995e51a6e251468d2a3fd8a686257";
 	private const string HdrpAssetGuid = "0cf1dab834d4ec34195b920ea7bbf9ec";
 	private const string HdrpGlobalGuid = "781cc897cf8675041a751163b51f97dd";
@@ -157,7 +158,10 @@ public sealed class RenderPipelineRepairPostExporter : IPostExporter
 			{
 				return match.Value;
 			}
-			changes += ReplaceScriptGuid(target, UrpRendererGuid);
+			string current = GetScriptGuid(File.ReadAllText(target)) ?? string.Empty;
+			bool is2D = current.Equals(UrpRenderer2DGuid, StringComparison.OrdinalIgnoreCase)
+				|| Path.GetFileName(target).Contains("2D", StringComparison.OrdinalIgnoreCase);
+			changes += ReplaceScriptGuid(target, is2D ? UrpRenderer2DGuid : UrpRendererGuid);
 			return $"{{fileID: 11400000, guid: {EnsureMetaGuid(target)}, type: 2}}";
 		});
 		if (newBlock == block)

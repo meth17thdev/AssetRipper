@@ -135,12 +135,12 @@ public class ExportHandler
 	{
 		yield return new ProjectVersionPostExporter();
 		yield return new PackageManifestPostExporter();
-		yield return new PackageAssemblyPruner();
 		yield return new RenderPipelineRepairPostExporter();
 		yield return new PackageShaderRemapPostExporter();
 		yield return new PackageScriptRemapPostExporter();
 		yield return new PackageSourcePatchPostExporter();
 		yield return new ShaderSourceRestorePostExporter();
+		yield return new PackageAssemblyPruner();
 		yield return new StreamingAssetsPostExporter();
 		yield return new DllPostExporter();
 		yield return new PathIdMapExporter();
