@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+        <PropertyGroup>
+                <OutputPath>..\0Bins\Other\AssetRipper.Export.Modules.Shaders\$(Configuration)\</OutputPath>
+                <IntermediateOutputPath>..\0Bins\obj\AssetRipper.Export.Modules.Shaders\$(Configuration)\</IntermediateOutputPath>
+                <Nullable>disable</Nullable>
+                <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+                <IsAotCompatible>false</IsAotCompatible>
+        </PropertyGroup>
+
+        <ItemGroup>
+                <PackageReference Include="AssetRipper.IO.Endian" Version="2.1.1" />
+                <PackageReference Include="AssetRipper.Primitives" Version="3.2.0" />
+                <PackageReference Include="DXDecompiler-ly" Version="0.0.1" />
+        </ItemGroup>
+
+        <ItemGroup>
+                <ProjectReference Include="..\AssetRipper.Assets\AssetRipper.Assets.csproj" />
+                <ProjectReference Include="..\AssetRipper.Import\AssetRipper.Import.csproj" />
+                <ProjectReference Include="..\AssetRipper.IO.Files\AssetRipper.IO.Files.csproj" />
+                <ProjectReference Include="..\AssetRipper.SourceGenerated.Extensions\AssetRipper.SourceGenerated.Extensions.csproj" />
+        </ItemGroup>
+
+</Project>

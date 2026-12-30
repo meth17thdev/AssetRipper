@@ -34,6 +34,8 @@
     <File Path="Source/Licenses/SpirV.md" />
     <File Path="Source/Licenses/uTinyRipper.md" />
     <File Path="Source/Licenses/uTinyRipperExporter.md" />
+    <File Path="Source/Licenses/DXDecompiler.md" />
+    <File Path="Source/Licenses/ShaderRipper.md" />
   </Folder>
   <Folder Name="/Solution Items/Localizations/">
     <File Path="Localizations/en_US.json" />
@@ -64,6 +66,7 @@
   <Project Path="Source/AssetRipper.DocExtraction/AssetRipper.DocExtraction.csproj" />
   <Project Path="Source/AssetRipper.Export.Modules.Audio/AssetRipper.Export.Modules.Audio.csproj" />
   <Project Path="Source/AssetRipper.Export.Modules.Models/AssetRipper.Export.Modules.Models.csproj" />
+  <Project Path="Source/AssetRipper.Export.Modules.Shaders/AssetRipper.Export.Modules.Shaders.csproj" />
   <Project Path="Source/AssetRipper.Export.Modules.Textures/AssetRipper.Export.Modules.Textures.csproj" />
   <Project Path="Source/AssetRipper.Export.PrimaryContent/AssetRipper.Export.PrimaryContent.csproj" />
   <Project Path="Source/AssetRipper.Export.Tests/AssetRipper.Export.Tests.csproj" />
@@ -102,6 +105,7 @@
   <Project Path="Source/AssetRipper.Tools.TypeTreeExtractor/AssetRipper.Tools.TypeTreeExtractor.csproj" />
   <Project Path="Source/AssetRipper.Web/AssetRipper.Web.csproj" />
   <Project Path="Source/AssetRipper.Yaml.Tests/AssetRipper.Yaml.Tests.csproj" />
+  <Project Path="Source/ShaderRipper/ShaderRipper.csproj" />
   <Project Path="Source/AssetRipper.Yaml/AssetRipper.Yaml.csproj" />
   <Project Path="Source/UnityEngine/UnityEngine.csproj" />
 </Solution>

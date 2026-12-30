@@ -1,0 +1,44 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+        <PropertyGroup>
+                <OutputType>Library</OutputType>
+                <OutputPath>..\0Bins\Other\ShaderRipper\$(Configuration)\</OutputPath>
+                <IntermediateOutputPath>..\0Bins\obj\ShaderRipper\$(Configuration)\</IntermediateOutputPath>
+                <AssemblyName>ShaderRipper</AssemblyName>
+                <RootNamespace>ShaderRipper</RootNamespace>
+                <Nullable>disable</Nullable>
+                <ImplicitUsings>enable</ImplicitUsings>
+                <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+                <CheckForOverflowUnderflow>false</CheckForOverflowUnderflow>
+                <IsAotCompatible>false</IsAotCompatible>
+                <GenerateDocumentationFile>false</GenerateDocumentationFile>
+                <NoWarn>$(NoWarn);CS1591</NoWarn>
+                <ShaderNativeRid Condition="'$(ShaderNativeRid)' == '' And '$(RuntimeIdentifier)' != ''">$(RuntimeIdentifier)</ShaderNativeRid>
+        </PropertyGroup>
+
+        <ItemGroup>
+                <PackageReference Include="Antlr4.Runtime.Standard" Version="4.13.1" />
+                <PackageReference Include="K4os.Compression.LZ4" Version="1.3.8" />
+                <PackageReference Include="AssetRipper.Tpk" Version="2.0.0" />
+                <PackageReference Include="AssetRipper.IO.Endian" Version="2.1.1" />
+                <PackageReference Include="AssetRipper.Primitives" Version="3.2.0" />
+                <PackageReference Include="LZMA-SDK" Version="22.1.1" />
+                <PackageReference Include="DXDecompiler-ly" Version="0.0.1" />
+        </ItemGroup>
+
+        <ItemGroup>
+                <InternalsVisibleTo Include="AssetRipper.Export.UnityProjects" />
+        </ItemGroup>
+
+        <ItemGroup>
+                <EmbeddedResource Include="Resources/data/*.tpk" LogicalName="ShaderRipper.Embed.data/%(Filename)%(Extension)" />
+                <EmbeddedResource Include="Resources/data/*.txt" LogicalName="ShaderRipper.Embed.data/%(Filename)%(Extension)" />
+                <EmbeddedResource Include="Resources/data/*.json" LogicalName="ShaderRipper.Embed.data/%(Filename)%(Extension)" />
+                <EmbeddedResource Include="NativeLibs/D3Dcompiler_47.dll" LogicalName="ShaderRipper.Native.%(Filename)%(Extension)" />
+                <EmbeddedResource Include="NativeLibs/win-x64/*.dll" LogicalName="ShaderRipper.Native.%(Filename)%(Extension)"
+                                  Condition="'$(ShaderNativeRid)' == 'win-x64' Or '$(ShaderNativeRid)' == ''" />
+                <EmbeddedResource Include="NativeLibs/linux-x64/*.so" LogicalName="ShaderRipper.Native.%(Filename)%(Extension)"
+                                  Condition="'$(ShaderNativeRid)' == 'linux-x64' Or '$(ShaderNativeRid)' == ''" />
+        </ItemGroup>
+
+</Project>
