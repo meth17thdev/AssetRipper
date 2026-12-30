@@ -100,21 +100,57 @@ public class ExportHandler
 		Logger.Info(LogCategory.Export, $"Game files have these Unity versions: {GetListOfVersions(gameData.GameBundle)}");
 		Logger.Info(LogCategory.Export, $"Exporting to Unity version {gameData.ProjectVersion}");
 
-		Settings.ExportRootPath = outputPath;
-		Settings.SetProjectSettings(gameData.ProjectVersion);
-
-		ProjectExporter projectExporter = new(Settings, gameData.AssemblyManager);
-		BeforeExport(projectExporter);
-		projectExporter.DoFinalOverrides(Settings);
-		projectExporter.Export(gameData.GameBundle, Settings, fileSystem);
-
-		Logger.Info(LogCategory.Export, "Finished exporting assets");
-
-		foreach (IPostExporter postExporter in GetPostExporters())
+		if (Settings.ExportSettings.CelSectorProfile)
 		{
-			postExporter.DoPostExport(gameData, Settings, fileSystem);
+			Settings.ExportSettings.ScriptExportMode = ScriptExportMode.Hybrid;
+			Settings.ExportSettings.RestoreUnityPackages = true;
+			Settings.ExportSettings.RepairRenderPipeline = true;
+			Settings.ExportSettings.PruneExportedPackageAssemblies = true;
 		}
-		Logger.Info(LogCategory.Export, "Finished post-export");
+
+		bool transactional = Settings.ExportSettings.TransactionalExport;
+		string stagingRoot = transactional
+			? outputPath.TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar)
+				+ ".arfix-staging-" + Guid.NewGuid().ToString("N")
+			: outputPath;
+		string exportRoot = transactional ? stagingRoot : outputPath;
+		try
+		{
+			Directory.CreateDirectory(exportRoot);
+			Settings.ExportRootPath = exportRoot;
+			Settings.SetProjectSettings(gameData.ProjectVersion);
+
+			ProjectExporter projectExporter = new(Settings, gameData.AssemblyManager);
+			BeforeExport(projectExporter);
+			projectExporter.DoFinalOverrides(Settings);
+			projectExporter.Export(gameData.GameBundle, Settings, fileSystem);
+
+			Logger.Info(LogCategory.Export, "Finished exporting assets");
+
+			foreach (IPostExporter postExporter in GetPostExporters())
+			{
+				postExporter.DoPostExport(gameData, Settings, fileSystem);
+			}
+			Logger.Info(LogCategory.Export, "Finished post-export");
+
+			if (transactional)
+			{
+				CommitStaging(outputPath, stagingRoot);
+			}
+		}
+		catch (Exception exception)
+		{
+			if (transactional)
+			{
+				WriteExportError(outputPath, exception);
+				TryDeleteDirectory(stagingRoot);
+			}
+			throw;
+		}
+		finally
+		{
+			Settings.ExportRootPath = outputPath;
+		}
 
 		static string GetListOfVersions(GameBundle gameBundle)
 		{
@@ -123,6 +159,66 @@ public class ExportHandler
 				.Select(c => c.Version)
 				.Distinct()
 				.Select(v => v.ToString()));
+		}
+	}
+
+	private static void CommitStaging(string outputPath, string stagingRoot)
+	{
+		Directory.CreateDirectory(outputPath);
+		string targetProject = Path.Combine(outputPath, "ExportedProject");
+		string stagedProject = Path.Combine(stagingRoot, "ExportedProject");
+		string previous = Path.Combine(outputPath, ".arfix-old-" + Guid.NewGuid().ToString("N"));
+		bool movedPrevious = false;
+		try
+		{
+			if (Directory.Exists(targetProject))
+			{
+				Directory.Move(targetProject, previous);
+				movedPrevious = true;
+			}
+			Directory.Move(stagedProject, targetProject);
+			if (movedPrevious)
+			{
+				TryDeleteDirectory(previous);
+			}
+			TryDeleteDirectory(stagingRoot);
+		}
+		catch
+		{
+			if (!Directory.Exists(targetProject) && movedPrevious && Directory.Exists(previous))
+			{
+				Directory.Move(previous, targetProject);
+			}
+			throw;
+		}
+	}
+
+	private static void WriteExportError(string outputPath, Exception exception)
+	{
+		string project = Path.Combine(outputPath, "ExportedProject");
+		string backup = Path.Combine(project, "_arfix_backup");
+		try
+		{
+			Directory.CreateDirectory(backup);
+			File.WriteAllText(Path.Combine(backup, "arfix_error.log"), exception.ToString());
+		}
+		catch (IOException)
+		{
+			// The original export may be read-only; the exception is still rethrown.
+		}
+	}
+
+	private static void TryDeleteDirectory(string path)
+	{
+		try
+		{
+			if (Directory.Exists(path))
+			{
+				Directory.Delete(path, true);
+			}
+		}
+		catch (IOException)
+		{
 		}
 	}
 

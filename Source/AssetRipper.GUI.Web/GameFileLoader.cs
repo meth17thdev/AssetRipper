@@ -60,7 +60,8 @@ public static class GameFileLoader
 	{
 		if (IsLoaded && IsValidExportDirectory(path))
 		{
-			if (IsNonEmptyDirectory(path))
+			bool transactional = Settings.ExportSettings.TransactionalExport;
+			if (IsNonEmptyDirectory(path) && !transactional)
 			{
 				if (!await UserConsentsToDeletion())
 				{
@@ -71,7 +72,15 @@ public static class GameFileLoader
 			}
 
 			Directory.CreateDirectory(path);
-			ExportHandler.Export(GameData, path, LocalFileSystem.Instance);
+			try
+			{
+				ExportHandler.Export(GameData, path, LocalFileSystem.Instance);
+			}
+			catch (Exception exception)
+			{
+				Logger.Error(LogCategory.Export, $"Export failed: {exception}");
+				throw;
+			}
 		}
 	}
 

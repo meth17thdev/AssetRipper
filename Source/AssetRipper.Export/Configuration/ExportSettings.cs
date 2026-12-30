@@ -67,6 +67,21 @@ public sealed record class ExportSettings
 	/// <summary>Repair URP/HDRP pipeline asset script GUIDs and GraphicsSettings wiring.</summary>
 	public bool RepairRenderPipeline { get; set; } = true;
 
+	/// <summary>
+	/// Export into a sibling staging directory and replace the existing
+	/// ExportedProject only after every exporter/post-exporter succeeded.
+	/// A failure leaves the previous project untouched and writes
+	/// _arfix_backup/arfix_error.log.
+	/// </summary>
+	public bool TransactionalExport { get; set; } = false;
+
+	/// <summary>
+	/// CelSector preset: Unity 2022.3 URP 2D/TMP/Spine, Hybrid scripts and
+	/// the package versions the game was built with. Renderer2DData is
+	/// preserved independently of this flag.
+	/// </summary>
+	public bool CelSectorProfile { get; set; } = false;
+
 	public string? LanguageCode { get; set; }
 
 	public void Log()
@@ -84,5 +99,7 @@ public sealed record class ExportSettings
 		Logger.Info(LogCategory.General, $"{nameof(RestoreUnityPackages)}: {RestoreUnityPackages}");
 		Logger.Info(LogCategory.General, $"{nameof(PruneExportedPackageAssemblies)}: {PruneExportedPackageAssemblies}");
 		Logger.Info(LogCategory.General, $"{nameof(RepairRenderPipeline)}: {RepairRenderPipeline}");
+		Logger.Info(LogCategory.General, $"{nameof(TransactionalExport)}: {TransactionalExport}");
+		Logger.Info(LogCategory.General, $"{nameof(CelSectorProfile)}: {CelSectorProfile}");
 	}
 }

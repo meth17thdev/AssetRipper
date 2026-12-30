@@ -53,5 +53,29 @@ public class PackageManifestPostExporter : IPostExporter
 			.ToArray();
 
 		manifest.AddDetectedDependencies(assemblyNames, settings.Version);
+			if (settings.ExportSettings.CelSectorProfile)
+			{
+				ApplyCelSectorVersions(manifest);
+			}
+	}
+
+	private static void ApplyCelSectorVersions(PackageManifest manifest)
+	{
+		Dictionary<string, string> pinned = new(StringComparer.Ordinal)
+		{
+			["com.unity.render-pipelines.universal"] = "14.0.6",
+			["com.unity.render-pipelines.core"] = "14.0.6",
+			["com.unity.shadergraph"] = "14.0.6",
+			["com.unity.burst"] = "1.8.21",
+			["com.unity.collections"] = "1.2.4",
+			["com.unity.mathematics"] = "1.2.6",
+		};
+		foreach ((string package, string version) in pinned)
+		{
+			if (manifest.Dependencies.ContainsKey(package))
+			{
+				manifest.Dependencies[package] = version;
+			}
+		}
 	}
 }
