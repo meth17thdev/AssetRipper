@@ -45,6 +45,9 @@ public static class PackageDetection
 		["Unity.InputSystem.ForUI"] = "com.unity.inputsystem",
 		["Unity.Postprocessing.Runtime"] = "com.unity.postprocessing",
 		["Unity.Timeline"] = "com.unity.timeline",
+		["Unity.Recorder"] = "com.unity.recorder",
+		["Unity.Recorder.Base"] = "com.unity.recorder",
+		["Unity.Recorder.Editor"] = "com.unity.recorder",
 		["Cinemachine"] = "com.unity.cinemachine",
 
 		["Unity.2D.Sprite.Editor"] = "com.unity.2d.sprite",
@@ -92,6 +95,7 @@ public static class PackageDetection
 		["com.unity.timeline"] = new[] { (6000, 0, "1.8.7"), (2023, 1, "1.8.6"), (2022, 3, "1.7.6"), (2021, 3, "1.6.5"), (2020, 3, "1.5.7"), (2019, 4, "1.3.5") },
 		["com.unity.cinemachine"] = new[] { (6000, 0, "3.1.4"), (2023, 1, "3.0.1"), (2022, 3, "2.10.3"), (2021, 3, "2.8.9"), (2020, 3, "2.6.11"), (2019, 4, "2.6.3") },
 		["com.unity.2d.common"] = new[] { (2022, 3, "7.0.3"), (2021, 3, "6.0.6"), (2020, 3, "5.0.10") },
+		["com.unity.recorder"] = new[] { (2022, 1, "3.0.3"), (2021, 3, "3.0.3"), (2020, 3, "2.5.7"), (2019, 4, "2.2.0") },
 		["com.unity.addressables"] = new[] { (6000, 0, "2.2.2"), (2022, 3, "1.21.21"), (2021, 3, "1.19.19"), (2020, 3, "1.16.19"), (2019, 4, "1.8.5") },
 		["com.unity.burst"] = new[] { (6000, 0, "1.8.18"), (2022, 3, "1.8.9"), (2021, 3, "1.6.6"), (2020, 3, "1.5.2"), (2019, 4, "1.4.11") },
 		["com.unity.mathematics"] = new[] { (6000, 0, "1.3.2"), (2019, 4, "1.2.6") },
@@ -108,6 +112,7 @@ public static class PackageDetection
 		["com.unity.ugui"] = "1.0.0",
 		["com.unity.textmeshpro"] = "3.0.6",
 		["com.unity.2d.common"] = "6.0.6",
+		["com.unity.recorder"] = "3.0.3",
 		["com.unity.inputsystem"] = "1.7.0",
 	};
 
