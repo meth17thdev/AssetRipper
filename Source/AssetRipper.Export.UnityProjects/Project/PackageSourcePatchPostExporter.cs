@@ -44,11 +44,19 @@ public sealed class PackageSourcePatchPostExporter : IPostExporter
                 }
 
                 int patched = 0;
-                patched += PatchBurst(cache);
-                patched += PatchCore(cache);
-                patched += PatchUrp(cache);
-                patched += PatchShaderGraph(cache);
-                patched += PatchTextMeshPro(cache);
+                try
+                {
+                        patched += PatchBurst(cache);
+                        patched += PatchCore(cache);
+                        patched += PatchUrp(cache);
+                        patched += PatchShaderGraph(cache);
+                        patched += PatchTextMeshPro(cache);
+                }
+                catch (Exception exception)
+                {
+                        Logger.Warning(LogCategory.Export,
+                                $"Package-source compatibility patches could not be applied: {exception.Message}");
+                }
                 if (patched > 0)
                 {
                         Logger.Info(LogCategory.Export, $"Applied {patched} package-source compatibility patch(es).");
