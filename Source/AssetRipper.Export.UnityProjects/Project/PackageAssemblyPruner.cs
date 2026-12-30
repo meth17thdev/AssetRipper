@@ -1,3 +1,4 @@
+using AsmResolver.DotNet;
 using AssetRipper.Export.Configuration;
 using AssetRipper.Import.Logging;
 using AssetRipper.Primitives;
@@ -40,12 +41,71 @@ public sealed class PackageAssemblyPruner : IPostExporter
 		string backupRoot = Path.Combine(settings.ProjectRootPath, "_arfix_backup", "exported_assemblies");
 		int count = PrunePlugins(Path.Combine(assets, "Plugins"), backupRoot, settings.Version, packages)
 			+ PruneScriptFolders(Path.Combine(assets, "Scripts"), backupRoot, settings.Version, packages);
-		if (count > 0)
-		{
-			Logger.Info(LogCategory.Export,
-				$"Moved {count} exported package assembly copy(ies) to _arfix_backup/exported_assemblies.");
-		}
-	}
+        if (count > 0)
+        {
+            Logger.Info(LogCategory.Export,
+                $"Moved {count} exported package assembly copy(ies) to _arfix_backup/exported_assemblies.");
+        }
+
+        if (settings.ExportSettings.ScriptExportMode is ScriptExportMode.Hybrid)
+        {
+            Logger.Info(LogCategory.Export,
+                "Hybrid script export keeps game assemblies as DLLs in Assets/Plugins; " +
+                "global types in those DLLs can collide with Unity package editor code. " +
+                "Use Script Export Mode = Decompiled to avoid this class of errors.");
+        }
+
+        ScanForGlobalTypeCollisions(Path.Combine(assets, "Plugins"), settings.ProjectRootPath);
+    }
+
+    private static readonly string[] CollidingGlobalTypes = ["Direction", "CameraExtensions", "Recorder"];
+
+    private static void ScanForGlobalTypeCollisions(string pluginsDirectory, string projectRoot)
+    {
+        if (!Directory.Exists(pluginsDirectory))
+        {
+            return;
+        }
+
+        List<string> collisions = [];
+        foreach (string dll in Directory.EnumerateFiles(pluginsDirectory, "*.dll", SearchOption.TopDirectoryOnly))
+        {
+            try
+            {
+                AssemblyDefinition assembly = AssemblyDefinition.FromFile(dll);
+                foreach (ModuleDefinition module in assembly.Modules)
+                {
+                    foreach (TypeDefinition type in module.TopLevelTypes)
+                    {
+                        string @namespace = (type.Namespace ?? AsmResolver.Utf8String.Empty).ToString();
+                        string name = type.Name?.ToString() ?? string.Empty;
+                        if (@namespace.Length == 0 && CollidingGlobalTypes.Contains(name))
+                        {
+                            collisions.Add($"{name} in {Path.GetFileName(dll)}");
+                        }
+                    }
+                }
+            }
+            catch (Exception exception)
+            {
+                Logger.Warning(LogCategory.Export,
+                    $"Could not inspect exported plugin '{Path.GetFileName(dll)}': {exception.Message}");
+            }
+        }
+
+        if (collisions.Count == 0)
+        {
+            return;
+        }
+
+        string reportPath = Path.Combine(projectRoot, "_arfix_backup", "plugin_collisions.txt");
+        Directory.CreateDirectory(Path.GetDirectoryName(reportPath)!);
+        File.WriteAllLines(reportPath, collisions);
+        Logger.Warning(LogCategory.Export,
+            $"Exported plugins declare global type(s) that can collide with Unity package editor code: " +
+            $"{string.Join(", ", collisions)}. Set Auto Reference = off for these DLLs and reference them " +
+            $"explicitly, or use Script Export Mode = Decompiled. Report: {reportPath}");
+    }
 
 	private static void MigrateLegacyBackup(string assets, string projectRoot)
 	{
