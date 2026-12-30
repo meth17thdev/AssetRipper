@@ -31,6 +31,10 @@ public static class PackageDetection
 		["Unity.RenderPipelines.HighDefinition.Editor"] = "com.unity.render-pipelines.high-definition",
 		["Unity.RenderPipelines.HighDefinition.Config"] = "com.unity.render-pipelines.high-definition-config",
 		["Unity.ShaderGraph.Editor"] = "com.unity.shadergraph",
+		["Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary"] = "com.unity.shadergraph",
+		["Unity.2D.Common.Runtime"] = "com.unity.2d.common",
+		["Unity.2D.Common.Editor"] = "com.unity.2d.common",
+		["Unity.InternalAPIEngineBridge.001"] = "com.unity.2d.common",
 
 		["Unity.TextMeshPro"] = "com.unity.textmeshpro",
 		["Unity.TextMeshPro.Editor"] = "com.unity.textmeshpro",
@@ -84,6 +88,7 @@ public static class PackageDetection
 		["com.unity.postprocessing"] = new[] { (2023, 1, "3.4.0"), (2019, 4, "3.2.2") },
 		["com.unity.timeline"] = new[] { (6000, 0, "1.8.7"), (2023, 1, "1.8.6"), (2022, 3, "1.7.6"), (2021, 3, "1.6.5"), (2020, 3, "1.5.7"), (2019, 4, "1.3.5") },
 		["com.unity.cinemachine"] = new[] { (6000, 0, "3.1.4"), (2023, 1, "3.0.1"), (2022, 3, "2.10.3"), (2021, 3, "2.8.9"), (2020, 3, "2.6.11"), (2019, 4, "2.6.3") },
+		["com.unity.2d.common"] = new[] { (2022, 3, "7.0.3"), (2021, 3, "6.0.6"), (2020, 3, "5.0.10") },
 		["com.unity.addressables"] = new[] { (6000, 0, "2.2.2"), (2022, 3, "1.21.21"), (2021, 3, "1.19.19"), (2020, 3, "1.16.19"), (2019, 4, "1.8.5") },
 		["com.unity.burst"] = new[] { (6000, 0, "1.8.18"), (2022, 3, "1.8.9"), (2021, 3, "1.6.6"), (2020, 3, "1.5.2"), (2019, 4, "1.4.11") },
 		["com.unity.mathematics"] = new[] { (6000, 0, "1.3.2"), (2019, 4, "1.2.6") },
@@ -99,6 +104,7 @@ public static class PackageDetection
 		["com.unity.render-pipelines.high-definition"] = "14.0.12",
 		["com.unity.ugui"] = "1.0.0",
 		["com.unity.textmeshpro"] = "3.0.6",
+		["com.unity.2d.common"] = "6.0.6",
 		["com.unity.inputsystem"] = "1.7.0",
 	};
 

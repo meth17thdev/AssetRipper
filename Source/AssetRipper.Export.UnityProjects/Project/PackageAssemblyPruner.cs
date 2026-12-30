@@ -18,8 +18,14 @@ public sealed class PackageAssemblyPruner : IPostExporter
 {
 	public void DoPostExport(GameData gameData, FullConfiguration settings, FileSystem fileSystem)
 	{
-		if (!settings.ExportSettings.RestoreUnityPackages
-			|| !settings.ExportSettings.PruneExportedPackageAssemblies)
+		if (!settings.ExportSettings.RestoreUnityPackages)
+		{
+			return;
+		}
+
+		string assets = Path.Combine(settings.ProjectRootPath, "Assets");
+		MigrateLegacyBackup(assets, settings.ProjectRootPath);
+		if (!settings.ExportSettings.PruneExportedPackageAssemblies)
 		{
 			return;
 		}
@@ -31,15 +37,39 @@ public sealed class PackageAssemblyPruner : IPostExporter
 			.ToArray();
 		HashSet<string> packages = PackageDetection.Detect(assemblyNames, settings.Version).Keys.ToHashSet(StringComparer.Ordinal);
 
-		string assets = Path.Combine(settings.ProjectRootPath, "Assets");
-		string backupRoot = Path.Combine(assets, "_arfix_backup", "exported_assemblies");
+		string backupRoot = Path.Combine(settings.ProjectRootPath, "_arfix_backup", "exported_assemblies");
 		int count = PrunePlugins(Path.Combine(assets, "Plugins"), backupRoot, settings.Version, packages)
 			+ PruneScriptFolders(Path.Combine(assets, "Scripts"), backupRoot, settings.Version, packages);
 		if (count > 0)
 		{
 			Logger.Info(LogCategory.Export,
-				$"Moved {count} exported package assembly copy(ies) to Assets/_arfix_backup/exported_assemblies.");
+				$"Moved {count} exported package assembly copy(ies) to _arfix_backup/exported_assemblies.");
 		}
+	}
+
+	private static void MigrateLegacyBackup(string assets, string projectRoot)
+	{
+		string legacy = Path.Combine(assets, "_arfix_backup");
+		if (!Directory.Exists(legacy))
+		{
+			return;
+		}
+		MergeDirectory(legacy, Path.Combine(projectRoot, "_arfix_backup"));
+		Logger.Info(LogCategory.Export, "Moved legacy Assets/_arfix_backup outside Assets/.");
+	}
+
+	private static void MergeDirectory(string source, string destination)
+	{
+		Directory.CreateDirectory(destination);
+		foreach (string file in Directory.EnumerateFiles(source))
+		{
+			File.Move(file, UniquePath(Path.Combine(destination, Path.GetFileName(file))));
+		}
+		foreach (string directory in Directory.EnumerateDirectories(source))
+		{
+			MergeDirectory(directory, Path.Combine(destination, Path.GetFileName(directory)));
+		}
+		Directory.Delete(source, recursive: true);
 	}
 
 	private static int PrunePlugins(string pluginsDirectory, string backupRoot, UnityVersion version, HashSet<string> packages)
