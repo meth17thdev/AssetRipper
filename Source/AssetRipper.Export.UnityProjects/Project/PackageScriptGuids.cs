@@ -40,5 +40,17 @@ internal static class PackageScriptGuids
 		["UnityEngine.Rendering.Universal.UniversalRenderPipelineGlobalSettings"] = "2ec995e51a6e251468d2a3fd8a686257",
 		["UnityEngine.Rendering.HighDefinition.HDRenderPipelineAsset"] = "0cf1dab834d4ec34195b920ea7bbf9ec",
 		["UnityEngine.Rendering.HighDefinition.HDRenderPipelineGlobalSettings"] = "781cc897cf8675041a751163b51f97dd",
+		["TMPro.TMP_FontAsset"] = "71c1514a6bd24e1e882cebbe1904ce04",
+		["TMPro.TMP_Settings"] = "2705215ac5b84b70bacc50632be6e391",
+		["TMPro.TMP_StyleSheet"] = "ab2114bdc8544297b417dfefe9f1e410",
+		["TMPro.TMP_SpriteAsset"] = "84a92b25f83d49b9bc132d206b370281",
+		["TMPro.TMP_ColorGradient"] = "54d21f6ece3b46479f0c328f8c6007e0",
+		["TMPro.TMP_InputField"] = "2da0c512f12947e489f739169773d7ca",
+		["TMPro.TMP_Dropdown"] = "7b743370ac3e4ec2a1668f5455a8ef8a",
+		["TMPro.TMP_Asset"] = "3bda1886f58f4e0ab1139400b160c3ee",
+		["TMPro.TMP_SubMeshUI"] = "058cba836c1846c3aa1c5fd2e28aea77",
+		["TMPro.TMP_SubMesh"] = "07994bfe8b0e4adb97d706de5dea48d5",
+		["TMPro.TMP_SpriteAnimator"] = "6366ee97f6b541449155028b9487355a",
+		["TMPro.TMP_DefaultControls"] = "322392995be44d23a3c86cfd972f838f",
 	};
 }
