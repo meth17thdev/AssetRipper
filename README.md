@@ -26,7 +26,10 @@ This fork restores the removed shader module. Shaders are exported as ShaderLab
 by decompiling their compiled DXBC/GLSL programs back to HLSL, so URP/HDRP and
 uGUI shaders keep working instead of falling back to a dummy shader. The
 `Shader Export Mode` setting defaults to `Decompilation`; `Dummy` and `Yaml`
-remain available. See [docs/shader-decompilation.md](docs/shader-decompilation.md).
+remain available. Package-owned shaders (URP/HDRP Lit, Unlit, ...) are
+re-pointed at the original package GUIDs and the decompiled copies are moved to
+`_arfix_backup/package_shaders/`. See
+[docs/shader-decompilation.md](docs/shader-decompilation.md).
 
 ## Tips
 

@@ -46,3 +46,15 @@ ShaderRipper is Apache-2.0 with a GPL-3.0 linking exception, so it links into
 this GPL-3.0 project. The full texts are in `Source/ShaderRipper/`; notices are
 in `Source/Licenses/ShaderRipper.md` and `Source/Licenses/DXDecompiler.md`.
 The bundled native DXBC/DXIL helpers add about 30 MB to the published builds.
+
+## Package-owned shaders (URP/HDRP)
+
+Shaders that belong to the package itself (`Universal Render Pipeline/Lit`,
+`Universal Render Pipeline/Unlit`, `HDRP/Lit`, ...) are not decompiled as the
+source of truth. `PackageShaderRemapPostExporter` rewrites every material,
+prefab and `GraphicsSettings` reference from the exported shader GUID to the
+package GUID and moves the decompiled copy to
+`<project>/_arfix_backup/package_shaders/`. The table lives in
+`Source/AssetRipper.Export.UnityProjects/Project/PackageShaderGuids.cs` and
+covers the URP and HDRP packages. Custom URP/HDRP shaders keep their
+decompiled output.
