@@ -20,6 +20,14 @@ AssetRipper supports global Unity versions from `3.5.0` to `6000.6.X`. However, 
 
 There is a premium edition of AssetRipper. This edition includes additional [features and improvements](https://assetripper.com/premium/features/).
 
+## Shader decompilation (arfix fork)
+
+This fork restores the removed shader module. Shaders are exported as ShaderLab
+by decompiling their compiled DXBC/GLSL programs back to HLSL, so URP/HDRP and
+uGUI shaders keep working instead of falling back to a dummy shader. The
+`Shader Export Mode` setting defaults to `Decompilation`; `Dummy` and `Yaml`
+remain available. See [docs/shader-decompilation.md](docs/shader-decompilation.md).
+
 ## Tips
 
 If you find this tool useful, please consider [tipping](https://assetripper.com/premium/get/) to support development and gain access to [AssetRipper Premium](https://assetripper.com/premium/features/).
