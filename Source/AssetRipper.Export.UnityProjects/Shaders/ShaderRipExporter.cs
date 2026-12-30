@@ -30,8 +30,16 @@ public sealed class ShaderRipperExporter : ShaderExporterBase
 			return true;
 		}
 		
-		_fallbackExporter ??= new ShaderDisassemblyExporter();
-		return _fallbackExporter.Export(container, asset, path, fileSystem);
+		try
+		{
+			_fallbackExporter ??= new ShaderDisassemblyExporter();
+			return _fallbackExporter.Export(container, asset, path, fileSystem);
+		}
+		catch (Exception e)
+		{
+			Logger.Warning(LogCategory.Export, $"[ShaderRipper] disassembly export failed: {e.GetType().Name}: {e.Message}");
+			return false;
+		}
 	}
 	
 	public static string? TryDecompile(IUnityObjectBase asset)

@@ -465,6 +465,11 @@ internal static class AssetAPI
 
 	private static string DumpShaderDataAsText(IShader shader)
 	{
+		if (ShaderRipperExporter.TryDecompile(shader) is { Length: > 0 } decompiled)
+		{
+			return decompiled;
+		}
+
 		InvariantStringWriter writer = new();
 		DummyShaderTextExporter.ExportShader(shader, writer);
 		return writer.ToString();
