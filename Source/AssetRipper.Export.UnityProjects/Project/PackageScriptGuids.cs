@@ -52,5 +52,10 @@ internal static class PackageScriptGuids
 		["TMPro.TMP_SubMesh"] = "07994bfe8b0e4adb97d706de5dea48d5",
 		["TMPro.TMP_SpriteAnimator"] = "6366ee97f6b541449155028b9487355a",
 		["TMPro.TMP_DefaultControls"] = "322392995be44d23a3c86cfd972f838f",
+		["UnityEngine.InputSystem.PlayerInput"] = "62899f850307741f2a39c98a8b639597",
+		["UnityEngine.InputSystem.UI.InputSystemUIInputModule"] = "01614664b831546d2ae94a42149d80ac",
+		["UnityEngine.InputSystem.InputActionReference"] = "fc1515ab76e54f068e2f2207940fab32",
+		["UnityEngine.InputSystem.InputSettings"] = "c46f07b5ed07e4e92aa78254188d3d10",
+		["UnityEngine.InputSystem.InputActionAsset"] = "39fa3d8997a24136984ca6e2c99902bc",
 	};
 }
